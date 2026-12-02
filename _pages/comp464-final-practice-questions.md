@@ -8,7 +8,7 @@ giscus_comments: false
 
 ## MPI (5)
 
-**M1.** This works with `n = 10` and hangs with `n = 10000000`. Why?
+**M1.** Two ranks swap arrays using the code below. It works when `n = 10`, but it hangs when `n = 10000000`. Why does the size matter?
 
 ```c
 int other = 1 - rank;
@@ -16,23 +16,23 @@ MPI_Send(out, n, MPI_INT, other, 0, MPI_COMM_WORLD);
 MPI_Recv(in, n, MPI_INT, other, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
 ```
 
-**M2.** Each rank has a `double x`. Send `x` to the rank on the right and receive from the rank on the left into `double y`. The ring wraps. Use one `MPI_Sendrecv`.
+**M2.** Each rank stores a value in `double x`. Write a ring shift: each rank sends its `x` to the rank on its right and receives its left neighbor's value into `double y`. The last rank's right neighbor is rank 0. Use a single `MPI_Sendrecv`.
 
-**M3.** Do M2 with `MPI_Isend`, `MPI_Irecv`, and `MPI_Waitall`. Mark where other work can go. Which variables can that work not touch?
+**M3.** Write the same ring shift as M2, this time with `MPI_Isend`, `MPI_Irecv`, and `MPI_Waitall`. Mark the spot where the rank could do other work while the messages are in flight. Which variables does that work need to leave alone?
 
-**M4.** Each rank has a `double t`. Write one call that gives every rank the largest `t`.
+**M4.** Each rank measures its own run time and stores it in `double t`. Write a single MPI call that computes the maximum of these times and stores the result on every rank, not only rank 0.
 
-**M5.** Why call `MPI_Barrier` before the first `MPI_Wtime`?
+**M5.** When you time an MPI program, why is it a good idea to call `MPI_Barrier` right before the first `MPI_Wtime`?
 
 ## OpenMP (4)
 
-**O1.** Pick a schedule for each loop:
+**O1.** Which OpenMP schedule would you use for each of these loops, and why?
 
-1. Every iteration does the same work.
+1. Every iteration does the same amount of work.
 2. Iteration `i` does work proportional to `i`.
-3. Iteration cost is random.
+3. Each iteration takes an unpredictable amount of time.
 
-**O2.** Fix the race with a reduction.
+**O2.** This loop counts the multiples of 3 in `a`, but it contains a race condition. Fix it with a reduction.
 
 ```c
 long count = 0;
@@ -41,7 +41,7 @@ for (long i = 0; i < N; i++)
     if (a[i] % 3 == 0) count++;
 ```
 
-**O3.** 4 threads, `schedule(static)`. Which thread finishes first? Last? How is the work split?
+**O3.** In the loop below, iteration `i` runs the inner loop `N - i` times. You run it with 4 threads and `schedule(static)`. Which thread finishes first, and which finishes last? Roughly how is the work divided?
 
 ```c
 #pragma omp parallel for reduction(+:total) schedule(static)
@@ -50,52 +50,48 @@ for (long i = 0; i < N; i++)
         total += 1.0 / (i + j + 1);
 ```
 
-**O4.** O3 with 4 threads:
+**O4.** You run the loop from O3 with 4 threads and collect these measurements:
 
-- `perf stat`: task-clock 16.0 s, elapsed 7.0 s
-- `/proc` user time per thread: 7.0, 5.0, 3.0, 1.0 s
+- `perf stat` reports 16.0 s of task-clock and 7.0 s elapsed.
+- Per-thread user time from `/proc` is 7.0, 5.0, 3.0, and 1.0 s for threads 0 through 3.
 
-How many CPUs were busy on average? What do you change? What elapsed time do you expect after?
+On average, how many CPUs were busy? What would you change in the code, and what elapsed time would you expect afterward?
 
 ## Performance and observability (3)
 
-**P1.** Metric, log, trace, or profile?
+**P1.** Which kind of tool would you use in each case: hardware counters (`perf`, PAPI), software events (print statements, logs), or tracing? Explain the tradeoff you are making.
 
-1. CPU temperature every 10 s
-2. `node 42 rebooted at 03:14`
-3. A flame graph of one program
-4. Every MPI message with sender, receiver, and time
+1. You want cache-miss counts for one loop and can't afford to slow it down much.
+2. Your program crashes partway through, and you want to know how far it got.
+3. You need the exact order in which every rank sent its messages.
 
-**P2.** Same loop, same instruction count. Version A: 1.2 instructions per cycle, few cache misses. Version B: 0.3 instructions per cycle, many cache misses. Which is faster, by how much, and why?
+**P2.** Two versions of the same loop execute the same number of instructions. `perf stat` shows version A at about 1.2 instructions per cycle with few cache misses, and version B at about 0.3 instructions per cycle with many cache misses. Which version is faster, by roughly how much, and what might be causing the difference?
 
-**P3.** Give one question observability answers for a user, for the system, and for an admin.
+**P3.** Users, the system itself, and admins all rely on observability data. For each, give one example of what they would use it to find out.
 
-## Systems (4)
+## Systems (3)
 
-**S1.** Order fastest to slowest. Mark what is wiped at job end.
+**S1.** For most HPC systems, put these in order from fastest to slowest, and mark the ones that are wiped when your job ends: GPU HBM, home directory, archive (tape), DDR memory, parallel filesystem, node-local NVMe.
 
-GPU HBM, home directory, archive (tape), DDR memory, parallel filesystem, node-local NVMe
+**S2.** Roughly how long does it take to move 1 PB over a 100 Gb/s link, assuming full line rate and no overhead? Show your arithmetic.
 
-**S2.** How long does 1 PB take at 100 Gb/s, full line rate, no overhead? Show the arithmetic.
+**S3.** How is a virtual machine isolated from the host? How is a container isolated? Most large HPC systems don't allow Docker. Why not, and how does Apptainer avoid the problem?
 
-**S3.** What isolates a VM? A container? Why is Docker a problem on a shared HPC system? What does Apptainer change?
+## Fault tolerance (7)
 
-**S4.** Name the four zones of an HPC facility. Which one touches the outside network?
-
-## Fault tolerance (6)
-
-**F1.** Fault, error, or failure?
+**F1.** Classify each event as a fault, an error, or a failure:
 
 1. A cosmic ray flips a bit in memory.
 2. The flipped bit changes a value in your array.
-3. The program prints the wrong answer.
+3. Your program prints the wrong answer.
 
-Transient, intermittent, or permanent?
+**F2.** Classify each fault as transient, intermittent, or permanent:
 
-4. A loose cable that drops packets on hot days.
-5. A dead DIMM.
+1. A cosmic ray flips a bit in memory.
+2. A loose cable drops packets on hot days.
+3. A DIMM dies.
 
-**F2.** Make this restartable. Checkpoint to `state.txt` every 10,000,000 iterations. Load the checkpoint on start if it exists. `work(i)` is given.
+**F3.** The loop below runs for a long time, and you want it to survive being killed. Add an application-level checkpoint: save progress to `state.txt` every 10,000,000 iterations, and when the program starts, load `state.txt` if it exists. You can assume `work(i)` is already written.
 
 ```c
 long N = 1000000000;
@@ -105,10 +101,10 @@ for (long i = 0; i < N; i++)
 printf("sum = %f\n", sum);
 ```
 
-**F3.** In F2, why write a temporary file and `rename` it instead of writing `state.txt` directly?
+**F4.** In F3, the checkpoint is written to `state.tmp` and then renamed to `state.txt`. Why not just open `state.txt` and write to it directly? Consider what happens if the job is killed partway through writing a checkpoint.
 
-**F4.** Give two reasons HPC uses checkpoint/restart instead of running extra copies of each job.
+**F5.** Give two reasons HPC centers rely on checkpoint/restart instead of replication (running multiple copies of every job).
 
-**F5.** One line each: SCR, VeloC, CRIU, ULFM, ABFT.
+**F6.** In a line each, describe what these do: SCR, VeloC, CRIU, ULFM, and ABFT.
 
-**F6.** Your Slurm job ends early. `sinfo` shows the node as DRAIN. What does DRAIN mean? What do you check before resubmitting?
+**F7.** Your Slurm job ends early, and `sinfo` shows your node in the DRAIN state. What does DRAIN mean, and what should you check before you resubmit?
