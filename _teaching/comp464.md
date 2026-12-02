@@ -75,7 +75,7 @@ Piazza. Materials are posted here as the term progresses.
 | 09 | Oct 21 | Data in HPC + security | | Project 2A due (Oct 24) | [slides](/assets/docs/comp464/lecture09_comp464.pdf) |
 | 10 | Oct 28 | **Midterm** | | Project 3 check-in due (Oct 28); Project 2B due (Oct 31) | |
 | 11 | Nov 4 | Fault tolerance | | | [slides](/assets/docs/comp464/lecture10_comp464.pdf) |
-| 12 | Nov 11 | AI in HPC | | | |
+| 12 | Nov 11 | AI in HPC | | | [viewing instructions](https://piazza.com/class/mt7s9czfanv3b4/post/59) |
 | 13 | Nov 18 | AI in HPC | | Project work time | [viewing instructions](https://piazza.com/class/mt7s9czfanv3b4/post/59) |
 | 14 | Nov 25 | Thanksgiving break | — | | |
 | 15 | Dec 2 | Wrap-up, presentations, final review | — | Project 3 due at final exam (date TBA) | final practice [problems](/teaching/comp464/final-practice-questions/), [answers](/teaching/comp464/final-practice-answers/) |
