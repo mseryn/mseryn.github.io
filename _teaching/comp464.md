@@ -78,7 +78,8 @@ Piazza. Materials are posted here as the term progresses.
 | 12 | Nov 11 | AI in HPC | | | [viewing instructions](https://piazza.com/class/mt7s9czfanv3b4/post/59) |
 | 13 | Nov 18 | AI in HPC | | Project work time | [viewing instructions](https://piazza.com/class/mt7s9czfanv3b4/post/59) |
 | 14 | Nov 25 | Thanksgiving break | — | | |
-| 15 | Dec 2 | Wrap-up, presentations, final review | — | Project 3 due at final exam (date TBA) | final practice [problems](/teaching/comp464/final-practice-questions/), [answers](/teaching/comp464/final-practice-answers/) |
+| 15 | Dec 2 | Wrap-up, presentations, final review | — | Project 3 due at final exam (Dec 9) | final practice [problems](/teaching/comp464/final-practice-questions/), [answers](/teaching/comp464/final-practice-answers/) |
+| 16 | Dec 9 | **Final exam** | | Project 3 due (Dec 9) | |
 
 Readings are posted to Piazza the week before the lecture they accompany, with
 links to the materials. No material is assigned over breaks.
@@ -92,7 +93,7 @@ links to the materials. No material is assigned over breaks.
 | 2 | A | [Parallel programming: counting queens](/assets/docs/comp464/project2a_counting-queens.pdf) ([stub code](/assets/docs/comp464/nqueens.tar), [Piazza](https://piazza.com/class/mt7s9czfanv3b4/post/33)) | Sep 30 | Oct 24 |
 | 2 | B | [Performance monitoring: counting queens with /proc and perf](/assets/docs/comp464/project2b_monitoring-counting-queens.pdf) | Oct 10 | Oct 31 |
 | 3 | — | [Capstone HPC project](/assets/docs/comp464/project3_hpc-project.pdf): check-in (plan and drafts) | Oct 12 | Oct 28 |
-| 3 | — | [Capstone HPC project](/assets/docs/comp464/project3_hpc-project.pdf): final report, code, and run package | Oct 12 | Final exam date (TBA) |
+| 3 | — | [Capstone HPC project](/assets/docs/comp464/project3_hpc-project.pdf): final report, code, and run package | Oct 12 | Dec 9 (final exam) |
 
 All deadlines are 11:59 PM AoE. Project 3 runs the rest of the term and may be
 done alone or in a pair.
