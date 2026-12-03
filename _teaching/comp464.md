@@ -78,7 +78,7 @@ Piazza. Materials are posted here as the term progresses.
 | 12 | Nov 11 | AI in HPC | | [viewing instructions](https://piazza.com/class/mt7s9czfanv3b4/post/59) |
 | 13 | Nov 18 | AI in HPC | Project work time | [viewing instructions](https://piazza.com/class/mt7s9czfanv3b4/post/59) |
 | 14 | Nov 25 | Thanksgiving break | | |
-| 15 | Dec 2 | Wrap-up, presentations, final review | Project 3 due at final exam (Dec 9) | final practice [problems](/teaching/comp464/final-practice-questions/), [answers](/teaching/comp464/final-practice-answers/) |
+| 15 | Dec 2 | Wrap-up, presentations, final review | Project 3 due at final exam (Dec 9) | [slides](/assets/docs/comp464/final-review_comp464.pdf), final practice [problems](/teaching/comp464/final-practice-questions/), [answers](/teaching/comp464/final-practice-answers/) |
 | 16 | Dec 9 | **Final exam** | Project 3 due (Dec 9) | |
 
 Readings are posted to Piazza the week before the lecture they accompany, with
